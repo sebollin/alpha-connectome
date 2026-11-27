@@ -1,0 +1,48 @@
+# Configuración EXACTA de la etapa de recocido del alumno finalista (envío 81, semilla 50), tal como la guardó el entrenador
+# en metrics.json. Arranca del checkpoint de la etapa base (OneCycle lr 1e-3 con calendario de 6 épocas, cortado en la 4).
+# Las rutas data/processed/... son artefactos que se generan con los scripts del repo (pesos q, predicciones OOF del maestro).
+# (entrenado con todo valid: sin A_dev propio)
+data:
+  valid_path: "data/raw/wnn33/wnn_connectome_starterpack/datasets/valid.parquet"
+  valid_mask_path: "data/raw/wnn33/wnn_connectome_starterpack/datasets/valid_mask.parquet"
+  split_path: "configs/valid_split_wnn33.json"
+model:
+  d_model: 256
+  n_layers: 2
+  dropout: 0.0
+  n_heads: 1
+  residual: false
+  input_transform:
+    kind: "standardize"
+    stats: "configs/input_stats_wnn33.json"
+train:
+  tbptt: 2000
+  batch_size: 32
+  num_workers: 2
+  lr: 0.0002
+  weight_decay: 0.0001
+  clip_grad: 1.0
+  warmup_frac: 0.0
+  schedule: "onecycle"
+  loss: "wmse"
+  loss_steps: "all"
+  sequence_loss: "per_sequence_wmse"
+  epochs: 4
+  schedule_epochs: 4
+  seed: 50
+  q_path: "data/processed/wnn33/q_train_full.f16"
+  q_alpha: 0.5
+  teacher_path: "data/processed/wnn33/teacher_oof_grutcn.f16"
+  distill_alpha: 0.8
+  extra_interleave: "uniform"
+  extra_oversample: 2
+  extra_sources:
+    - name: "valid_all"
+      source: "valid"
+      ids: "all"
+      allow_sealed_B: true
+      batch_size: 32
+      mask: "scored"
+      q: "none"
+      loss_coefficient: 1.0
+      teacher_path: "data/processed/wnn33/teacher_valid_grutcn.f16"

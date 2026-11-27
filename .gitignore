@@ -1,0 +1,13 @@
+# competition data and generated artifacts (not redistributable / too large)
+data/
+runs/
+*.parquet
+*.npz
+*.npy
+*.pt
+cache/
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/

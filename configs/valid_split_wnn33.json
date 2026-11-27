@@ -1,0 +1,10 @@
+{
+ "source": "datasets/valid.parquet (pack oficial; no incluido)",
+ "sealed_on": "2026-09-11",
+ "rule": "A_cal (300 secuencias): clasificador de máscara y diagnósticos; A_dev (636): validación local de cada experimento; B (937): sellada, se abrió una sola vez el 21-sep para confirmar finalistas.",
+ "sizes": {
+  "A_cal": 300,
+  "A_dev": 636,
+  "B": 937
+ }
+}
